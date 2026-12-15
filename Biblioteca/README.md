@@ -48,7 +48,10 @@ php artisan db:seed
 
 - **Migración `add_username_to_users_table`:** agrega a `users` la columna `username`, única, para iniciar sesión con nombre de usuario en lugar de correo.
 - **`UsuarioDemoSeeder`:** crea o actualiza la cuenta `admin` con la contraseña `12345678` guardada con hash.
-- **`DatabaseSeeder`:** ejecuta los seeders anteriores.
+- **Migración `create_libros_table`:** crea la tabla `libros` con `id`, `codigo` (único, hasta 20 caracteres), `titulo` (hasta 150), `autor` (hasta 100), `anio_publicacion` (entero) y los campos `created_at` y `updated_at`.
+- **`LibroFactory`:** genera libros ficticios con un código distinto para cada uno (`LIB-0427`), un título en español, un autor con nombre y dos apellidos y un año de publicación entre 1450 y el año actual.
+- **`LibroSeeder`:** inserta diez libros con la factory, solo si la tabla está vacía; al volver a ejecutarlo no agrega más.
+- **`DatabaseSeeder`:** ejecuta `UsuarioDemoSeeder` y `LibroSeeder`.
 
 ## Ejecución
 
@@ -56,4 +59,10 @@ php artisan db:seed
 php artisan serve
 ```
 
-Abra http://127.0.0.1:8000/login e ingrese con las credenciales indicadas.
+Abra http://127.0.0.1:8000/login e ingrese con las credenciales indicadas. Después de iniciar sesión se muestra el catálogo en `/libros`; todas las rutas del catálogo exigen sesión.
+
+## Cómo fluye una petición
+
+- `routes/web.php` recibe la petición y la envía al controlador; el grupo `auth` exige sesión.
+- `LibroController` consulta o modifica los datos con el modelo `Libro` (Eloquent).
+- Las vistas Blade de `resources/views/libros` generan el HTML que recibe el navegador.
