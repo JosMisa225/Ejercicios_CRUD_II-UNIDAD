@@ -1,0 +1,59 @@
+# Catálogo de libros (Biblioteca)
+
+Aplicación Laravel con vistas Blade y MySQL para que el bibliotecario inicie sesión y administre el catálogo de libros.
+
+## Credenciales
+
+- Usuario: `admin`
+- Contraseña: `12345678`
+
+## Instalación
+
+Requisitos: PHP 8.3 o superior, Composer 2, MySQL y la extensión `pdo_mysql`.
+
+```bash
+cd Biblioteca
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+## Configuración de MySQL
+
+Cree la base de datos:
+
+```sql
+CREATE DATABASE biblioteca_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+En `.env`, coloque su usuario y contraseña de MySQL:
+
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=biblioteca_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Después ejecute `php artisan config:clear`.
+
+## Migraciones y datos iniciales
+
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+- **Migración `add_username_to_users_table`:** agrega a `users` la columna `username`, única, para iniciar sesión con nombre de usuario en lugar de correo.
+- **`UsuarioDemoSeeder`:** crea o actualiza la cuenta `admin` con la contraseña `12345678` guardada con hash.
+- **`DatabaseSeeder`:** ejecuta los seeders anteriores.
+
+## Ejecución
+
+```bash
+php artisan serve
+```
+
+Abra http://127.0.0.1:8000/login e ingrese con las credenciales indicadas.
